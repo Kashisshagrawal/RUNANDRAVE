@@ -189,7 +189,7 @@ const TICKET_PATH = (() => {
   return d + `L0 ${TH} Z`
 })()
 
-const BRANDS = ['BRAND 01', 'BRAND 02', 'BRAND 03', 'BRAND 04', 'BRAND 05', 'BRAND 06'] // swap in the real brands later
+const BRANDS = ['THE CROFFLE GUYS', 'NAILINIT', "ABBY'S KOMBUCHA", 'BRAND 04', 'BRAND 05', 'BRAND 06'] // replace BRAND 04–06 as more brands come in
 
 function Ticket() {
   return (
@@ -340,6 +340,47 @@ function setMatShape(wide) {
 }
 setMatShape(isWide())
 
+// Little line drawings around the RSVP: a gold paddle + ball (top left), an orange smoothie (bottom right), a few sparkles.
+const SPARKLES = [
+  { x: '38%', y: '14%', r: 7, c: 'gold' }, { x: '8%', y: '25%', r: 5, c: 'gold' }, { x: '88%', y: '30%', r: 6, c: 'gold' },
+  { x: '11%', y: '66%', r: 5, c: 'org' }, { x: '69%', y: '76%', r: 6, c: 'org' }, { x: '92%', y: '72%', r: 4, c: 'gold' }, { x: '64%', y: '94%', r: 5, c: 'gold' },
+]
+const sparklePath = (r) => { const k = r * 0.28; return `M0 ${-r} Q${k} ${-k} ${r} 0 Q${k} ${k} 0 ${r} Q${-k} ${k} ${-r} 0 Q${-k} ${-k} 0 ${-r} Z` }
+
+function RsvpTrinkets() {
+  return (
+    <div className="ld-trinkets" aria-hidden="true">
+      <svg className="ld-trinket ld-trinket-paddle" viewBox="0 0 130 130">
+        <g transform="translate(46 70) rotate(-28)">
+          <rect className="ld-tl ld-tl-gold ld-tf" x="-26" y="-42" width="52" height="62" rx="24" />
+          <path className="ld-tl ld-tl-gold" d="M-8 20 L-7 30 M8 20 L7 30" />
+          <rect className="ld-tl ld-tl-gold ld-tf" x="-7" y="28" width="14" height="38" rx="5" />
+          <path className="ld-tl ld-tl-gold" d="M-7 38 H7 M-7 46 H7 M-7 54 H7" />
+        </g>
+        <g transform="translate(96 30)">
+          <circle className="ld-tl ld-tl-gold ld-tf" r="12" />
+          <g className="ld-tl ld-tl-gold"><circle cx="-4" cy="-4" r="1.4" /><circle cx="4" cy="-5" r="1.4" /><circle cx="0" cy="2" r="1.4" /><circle cx="5" cy="4" r="1.4" /><circle cx="-5" cy="5" r="1.4" /></g>
+          <path className="ld-tl ld-tl-gold" d="M-22 14 q-6 4 -12 2 M-20 20 q-6 3 -11 2" opacity=".7" />
+        </g>
+      </svg>
+      <svg className="ld-trinket ld-trinket-drink" viewBox="0 0 80 110">
+        <g transform="translate(38 66) rotate(10)">
+          <path className="ld-tl ld-tl-org ld-tf" d="M-20 -26 H20 L15 34 H-15 Z" />
+          <path className="ld-tl ld-tl-org" d="M-18 -8 H18" />
+          <path className="ld-tl ld-tl-org" d="M6 -26 L16 -56 L26 -56" />
+          <path className="ld-tl ld-tl-org" d="M-26 -30 a12 12 0 0 1 20 -8" />
+          <path className="ld-tl ld-tl-org" d="M-24 -30 l6 -8 M-16 -32 l2 -8" />
+        </g>
+      </svg>
+      {SPARKLES.map((s, i) => (
+        <svg key={i} className="ld-sparkle" style={{ left: s.x, top: s.y }} width={s.r * 2 + 4} height={s.r * 2 + 4} viewBox={`${-s.r - 2} ${-s.r - 2} ${s.r * 2 + 4} ${s.r * 2 + 4}`}>
+          <path className={`ld-tl ld-tl-${s.c} ld-tf`} strokeWidth="1.4" d={sparklePath(s.r)} />
+        </svg>
+      ))}
+    </div>
+  )
+}
+
 function YogaMat({ onUnroll }) {
   const [wide, setWide] = useState(isWide)
   setMatShape(wide)
@@ -366,9 +407,10 @@ function YogaMat({ onUnroll }) {
 
   return (
     <div className="ld-rsvp">
+      <RsvpTrinkets />
       <div className="ld-rsvp-head">
         <p className="ld-details-eyebrow">join us</p>
-        <h3 className="ld-details-title">roll out <em>with us</em></h3>
+        <h3 className="ld-details-title ld-title-mix">roll out <em>with us</em></h3>
       </div>
 
       <div ref={matEl} className="ld-mat" role="button" tabIndex={0} aria-label="Tap to unroll the yoga mat"
@@ -424,8 +466,8 @@ function YogaMat({ onUnroll }) {
 //  ACTIVATION CENTRES · three market stalls, each game ends in affirmation chits
 // =====================================================================
 const STALLS = [
-  { name: 'PICKLE TOSS', sub: 'ACTIVATION CENTRE 01', c: '#5d94cb', d: '#3f74a8' },
-  { name: 'SMOOTHIE BAR', sub: 'ACTIVATION CENTRE 02', c: '#ee8b5a', d: '#c96a3e' },
+  { name: 'SMOOTHIE BAR', sub: 'ACTIVATION CENTRE 01', c: '#ee8b5a', d: '#c96a3e' },
+  { name: 'PICKLE TOSS', sub: 'ACTIVATION CENTRE 02', c: '#5d94cb', d: '#3f74a8' },
   { name: 'THE TAROT', sub: 'ACTIVATION CENTRE 03', c: '#8f7fcf', d: '#6a5bab' },
 ]
 const STAGE_TOP = 50 // the stall artwork starts this far down in its 390 × 780 design space
@@ -525,11 +567,11 @@ function stallSvg(st, top = 130, bottom = 706, counter = 64) {
     <rect x="0" y="${bottom - 6}" width="390" height="${counter}" rx="6" fill="${wood}"/>
     <rect x="0" y="${bottom - 6}" width="390" height="10" rx="4" fill="${woodd}"/>
     <rect x="18" y="${bottom + 12}" width="354" height="${counter - 30}" rx="6" fill="${st.c}"/>
-    <text x="195" y="${bottom + 12 + (counter - 30) / 2 + 6}" text-anchor="middle" font-family="Bebas Neue" font-size="19" letter-spacing="3" fill="#fffaf0">${st.name}</text>
+    <text x="195" y="${bottom + 12 + (counter - 30) / 2}" text-anchor="middle" dominant-baseline="central" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="15" letter-spacing="3" fill="#fffaf0">${st.name}</text>
     <path d="M150 ${top + 10} L150 ${sy + 4} M240 ${top + 10} L240 ${sy + 4}" stroke="#8a6a2e" stroke-width="1.4"/>
     <rect x="120" y="${sy + 2}" width="150" height="40" rx="6" fill="#fffaf0" stroke="${st.d}" stroke-width="2"/>
-    <text x="195" y="${sy + 22}" text-anchor="middle" font-family="Bebas Neue" font-size="17" letter-spacing="1.6" fill="${st.d}">${st.name}</text>
-    <text x="195" y="${sy + 35}" text-anchor="middle" font-family="Manrope" font-weight="600" font-size="6.5" letter-spacing="2" fill="#8a6a2e">${st.sub}</text>
+    <text x="195" y="${sy + 17}" text-anchor="middle" dominant-baseline="central" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="13" letter-spacing="1.4" fill="${st.d}">${st.name}</text>
+    <text x="195" y="${sy + 31}" text-anchor="middle" dominant-baseline="central" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="6" letter-spacing="2" fill="#8a6a2e">${st.sub}</text>
   </svg>`
 }
 
@@ -541,11 +583,11 @@ function miniStallSvg(st, icon) {
     <path d="M-2 14 L${w / 2} -8 L${w + 2} 14 Z" fill="${st.d}"/>${awningSvg(st.c, st.d, w, 5, 30, 10)}
     <g transform="translate(${w / 2} ${h / 2 - 4})">${icon}</g>
     <rect x="-2" y="${h - 44}" width="${w + 4}" height="44" rx="4" fill="#c9a46e"/><rect x="6" y="${h - 36}" width="${w - 12}" height="28" rx="4" fill="${st.c}"/>
-    <text x="${w / 2}" y="${h - 17}" text-anchor="middle" font-family="Bebas Neue" font-size="13" letter-spacing="1.2" fill="#fffaf0">${st.name}</text></svg>`
+    <text x="${w / 2}" y="${h - 22}" text-anchor="middle" dominant-baseline="central" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="9.5" letter-spacing=".8" fill="#fffaf0">${st.name}</text></svg>`
 }
 const MINI_ICONS = [
-  '<g transform="scale(1.3)"><circle r="12" fill="#e8f27a" stroke="#3f74a8" stroke-width="1.4"/><g fill="#3f74a8"><circle cx="-4" cy="-4" r="1.6"/><circle cx="4" cy="-5" r="1.6"/><circle cx="0" cy="2" r="1.6"/><circle cx="5" cy="4" r="1.6"/><circle cx="-5" cy="5" r="1.6"/></g></g>',
   `<g transform="scale(1.3)">${FRUIT_ART.strawberry}</g>`,
+  '<g transform="scale(1.3)"><circle r="12" fill="#e8f27a" stroke="#3f74a8" stroke-width="1.4"/><g fill="#3f74a8"><circle cx="-4" cy="-4" r="1.6"/><circle cx="4" cy="-5" r="1.6"/><circle cx="0" cy="2" r="1.6"/><circle cx="5" cy="4" r="1.6"/><circle cx="-5" cy="5" r="1.6"/></g></g>',
   '<g transform="scale(1.1)"><rect x="-12" y="-18" width="24" height="36" rx="3" fill="#8f7fcf" transform="rotate(-10)"/><rect x="-10" y="-18" width="24" height="36" rx="3" fill="#fffaf0" stroke="#6a5bab" stroke-width="1.5" transform="rotate(8)"/><circle cx="3" cy="0" r="5" fill="#fde28a" stroke="#6a5bab" transform="rotate(8)"/></g>',
 ]
 
@@ -602,7 +644,7 @@ function ResultButtons({ top, pinned, onPin, onShare, onNext, next }) {
 }
 
 // --- game 1 · pickle toss (3 shots, swipe up from the paddle) ---
-function PickleToss({ k, done, onFinish, buttons }) {
+function PickleToss({ k, done, onFinish, onAgain, buttons }) {
   const [shots, setShots] = useState([])
   const [aim, setAim] = useState(null)
   const [lit, setLit] = useState(-1)
@@ -657,8 +699,14 @@ function PickleToss({ k, done, onFinish, buttons }) {
   }
 
   if (done) {
-    const pos = [[30, 205, -3], [210, 213, 3], [120, 400, -1]]
-    return <>{done.map((ch, i) => <Chit key={i} ch={ch} w={150} rot={pos[i][2]} x={pos[i][0]} y={pos[i][1]} />)}{buttons(590)}</>
+    const pos = [[30, 196, -3], [210, 204, 3], [120, 378, -1]]
+    return (
+      <>
+        {done.map((ch, i) => <Chit key={i} ch={ch} w={150} rot={pos[i][2]} x={pos[i][0]} y={pos[i][1]} />)}
+        {buttons(552)}
+        <button type="button" className="ld-again" style={{ top: 660 }} onClick={onAgain}>or play again</button>
+      </>
+    )
   }
   const aimHole = aim ? findHole(aim) : -1
   return (
@@ -682,7 +730,7 @@ function PickleToss({ k, done, onFinish, buttons }) {
       </svg>
       <div ref={ball} className="ld-toss-ball" dangerouslySetInnerHTML={{ __html: ballSvg('#e8f27a', 22, '#3f74a8') }} />
       <div className="ld-toss-pad" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} />
-      <p className="ld-stall-hint" style={{ top: 640 }}>swipe up from the paddle to toss</p>
+      <p className="ld-stall-hint" style={{ top: 428 }}>swipe up from the paddle to toss</p>
       <div className="ld-toss-shots">
         <span>SHOTS</span>
         {[0, 1, 2].map((i) => <i key={i} style={{ opacity: i < 3 - shots.length ? 1 : 0.25 }} dangerouslySetInnerHTML={{ __html: ballSvg('#e8f27a', 16, '#3f74a8') }} />)}
@@ -692,7 +740,7 @@ function PickleToss({ k, done, onFinish, buttons }) {
 }
 
 // --- game 2 · smoothie bar (pick any 5) ---
-function SmoothieBar({ done, onFinish, buttons }) {
+function SmoothieBar({ done, onFinish, onAgain, buttons }) {
   const [picks, setPicks] = useState([])
   const [open, setOpen] = useState(null)
   const blender = useRef(null)
@@ -709,12 +757,13 @@ function SmoothieBar({ done, onFinish, buttons }) {
   }
 
   if (done) {
-    const pos = [[24, 338, -4], [143, 330, 2], [262, 340, -2], [84, 452, 3], [204, 458, -3]]
+    const pos = [[24, 318, -4], [143, 310, 2], [262, 320, -2], [84, 428, 3], [204, 434, -3]]
     return (
       <>
         <div className="ld-glass" dangerouslySetInnerHTML={{ __html: GLASS_SVG }} />
         {done.map((ch, i) => <Chit key={i} ch={ch} w={104} rot={pos[i][2]} x={pos[i][0]} y={pos[i][1]} />)}
-        {buttons(604)}
+        {buttons(566)}
+        <button type="button" className="ld-again" style={{ top: 674 }} onClick={onAgain}>or make another</button>
       </>
     )
   }
@@ -730,7 +779,7 @@ function SmoothieBar({ done, onFinish, buttons }) {
             onClick={() => setOpen(f)} dangerouslySetInnerHTML={{ __html: basketSvg(f) }} />
         ))}
       </div>
-      <p className="ld-stall-hint" style={{ top: 646 }}>{picks.length} of 5 picked</p>
+      <p className="ld-stall-hint" style={{ top: 380 }}>{picks.length} of 5 picked · tap a basket</p>
       {open && (
         <div className="ld-fruit-card">
           <span dangerouslySetInnerHTML={{ __html: fruitSvg(open, 56) }} />
@@ -861,7 +910,7 @@ function ActivationCentres() {
     } catch { /* share sheet closed */ }
   }
   const NEXT = [
-    { label: 'NEXT STALL · SMOOTHIE BAR', c: STALLS[1].c, go: () => go(1) },
+    { label: 'NEXT STALL · PICKLE TOSS', c: STALLS[1].c, go: () => go(1) },
     { label: 'NEXT STALL · THE TAROT', c: STALLS[2].c, go: () => go(2) },
     { label: 'SEE THE WELLNESS WALL', c: '#4b2e1a', go: () => scrollTo(wallRef.current, 8) },
   ]
@@ -876,8 +925,7 @@ function ActivationCentres() {
     <section className="ld-ac">
       <div className="ld-ac-head">
         <p className="ld-details-eyebrow">play &amp; collect</p>
-        <h3 className="ld-details-title">the activation <em>centres</em></h3>
-        <p className="ld-ac-lede">three stalls. every game ends in affirmations you keep and pin to the wall.</p>
+        <h3 className="ld-details-title ld-title-mix">the activation <em>centres</em></h3>
       </div>
 
       <div className="ld-street">
@@ -902,10 +950,10 @@ function ActivationCentres() {
               <div className="ld-stall-bg" dangerouslySetInnerHTML={{ __html: stallSvg(st) }} />
               <div className="ld-stall-game">
                 <div style={{ display: active === 0 ? 'contents' : 'none' }}>
-                  <PickleToss key={round[0]} k={k} done={live[0] && plays[0].chits} onFinish={finish(0)} buttons={buttons(0)} />
+                  <SmoothieBar key={round[0]} done={live[0] && plays[0].chits} onFinish={finish(0)} buttons={buttons(0)} onAgain={() => playAgain(0)} />
                 </div>
                 <div style={{ display: active === 1 ? 'contents' : 'none' }}>
-                  <SmoothieBar key={round[1]} done={live[1] && plays[1].chits} onFinish={finish(1)} buttons={buttons(1)} />
+                  <PickleToss key={round[1]} k={k} done={live[1] && plays[1].chits} onFinish={finish(1)} buttons={buttons(1)} onAgain={() => playAgain(1)} />
                 </div>
                 <div style={{ display: active === 2 ? 'contents' : 'none' }}>
                   <Tarot key={round[2]} done={live[2] && plays[2].chits} onFinish={finish(2)} buttons={buttons(2)} onAgain={() => playAgain(2)} />
@@ -933,8 +981,8 @@ function ActivationCentres() {
       </div>
 
       <div ref={wallRef} className="ld-wall-sec">
-        <p className="ld-details-eyebrow">everyone&apos;s affirmations</p>
-        <h3 className="ld-details-title">the wellness <em>wall</em></h3>
+        <p className="ld-details-eyebrow">affirmations</p>
+        <h3 className="ld-details-title ld-title-mix">the wellness <em>wall</em></h3>
         <div className="ld-wall">
           <span className="ld-wall-count">PINNED · {wallChits.length}</span>
           {wallChits.length === 0 && <p className="ld-wall-empty">play a stall and pin your affirmations here</p>}
@@ -1013,7 +1061,7 @@ function TicketScene({ name, onCue, onUnroll }) {
       <section className="ld-details">
         <div className="ld-details-head">
           <p className="ld-details-eyebrow">the details</p>
-          <h3 className="ld-details-title">see you <em>there</em></h3>
+          <h3 className="ld-details-title ld-title-mix">see you <em>there</em></h3>
         </div>
         {BIBS.map((b) => <Bib key={b.title} b={b} />)}
       </section>
@@ -1484,7 +1532,7 @@ export default function Loader({ onDone }) {
             gsap.fromTo(sway, { x: -1.5 }, { x: 1.5, duration: d * 0.8, ease: 'sine.inOut', yoyo: true, repeat: -1 })
           })
       })
-    }, { root: scene, threshold: 0.35 })
+      }, { root: scene, threshold: 0.08 }) // a bib drops in as soon as a sliver of it shows, so the next one peeks in
 
     root.current.querySelectorAll('.ld-bib').forEach((el) => bibObserver.current.observe(el))
     onDoneRef.current?.()

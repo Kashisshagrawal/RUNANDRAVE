@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Bebas+Neue&family=Great+Vibes&family=Manrope:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Courgette&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Bebas+Neue&family=Great+Vibes&family=Manrope:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Courgette&display=swap');
 @font-face {
   font-family: 'Segoe Script Web';
   src: url('/fonts/segoesc.woff2') format('woff2');
@@ -96,15 +96,15 @@
   margin: 0;
   font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 400;
   font-size: clamp(34px, 10vw, 42px); line-height: 1.05; letter-spacing: -.015em; word-spacing: .04em;
-  color: #fff6c8;
-  text-shadow: 0 0 22px rgba(255, 214, 150, .45), 0 2px 14px rgba(20, 60, 110, .25);
+  color: #fff;
+  text-shadow: 0 2px 18px rgba(20, 60, 110, .4);
 }
 .ld-title em {
   display: block; margin-top: 2px;
   font-family: 'Segoe Script', 'Segoe Script Web', 'Courgette', cursive; font-style: normal; font-weight: 400;
   font-size: .92em; letter-spacing: .01em;
-  color: #fff6c8;
-  text-shadow: 0 0 22px rgba(255, 190, 120, .55), 0 2px 14px rgba(20, 60, 110, .25);
+  color: #fff8ec;
+  text-shadow: 0 0 22px rgba(255, 190, 120, .55), 0 2px 14px rgba(20, 60, 110, .3);
 }
 .ld-caption {
   position: absolute; left: 0; right: 0; top: calc(50% + 190px);
@@ -362,8 +362,8 @@
 }
 .ld-steps li {
   flex: 1; text-align: center;
-  font-family: var(--ld-font-small); font-weight: 600;
-  font-size: 9px; letter-spacing: .24em; line-height: 1.6; text-transform: uppercase;
+  font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600;
+  font-size: 9px; letter-spacing: .22em; line-height: 1.6; text-transform: uppercase;
   color: #fff; text-shadow: 0 1px 8px rgba(20, 60, 110, .45);
   opacity: .7; transition: opacity .3s;
 }
@@ -371,7 +371,7 @@
   display: flex; align-items: center; justify-content: center;
   width: 26px; height: 26px; margin: 0 auto 8px;
   border-radius: 50%; border: 1px solid rgba(255, 255, 255, .7);
-  font-family: var(--ld-font-title); font-style: italic; font-weight: 500; font-size: 15px; letter-spacing: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif; font-style: normal; font-weight: 600; font-size: 12px; line-height: 1; letter-spacing: 0;
   background: rgba(255, 255, 255, .12);
   transition: background .3s, transform .3s;
 }
@@ -510,11 +510,14 @@
 .ld-ticket-copy { position: absolute; left: 24px; right: 24px; top: 13%; text-align: center; opacity: 0; }
 .ld-ticket-copy .ld-name { margin-bottom: 8px; }
 .ld-ticket-title {
-  margin: 0; font-family: var(--ld-font-title); font-weight: 500;
-  font-size: clamp(27px, 8vw, 31px); line-height: 1.06; color: #fff;
+  margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 400;
+  font-size: clamp(26px, 7.6vw, 30px); line-height: 1.15; letter-spacing: -.015em; word-spacing: .04em; color: #fff;
   text-shadow: 0 2px 20px rgba(40, 80, 130, .25);
 }
-.ld-ticket-title em { font-style: italic; }
+.ld-ticket-title em {
+  font-family: 'Segoe Script', 'Segoe Script Web', 'Courgette', cursive; font-style: normal; font-weight: 400;
+  font-size: 1em; letter-spacing: .01em; white-space: nowrap;
+}
 
 .ld-scroll-cue {
   position: absolute; left: 0; right: 0; bottom: 200px; margin: 0 auto; width: max-content;
@@ -532,7 +535,7 @@
   box-shadow: 0 8px 22px rgba(120, 100, 40, .12);
   opacity: 0;
 }
-.ld-brands-track { display: flex; width: max-content; height: 100%; animation: ld-marquee 66s linear infinite; }
+.ld-brands-track { display: flex; width: max-content; height: 100%; animation: ld-marquee 40s linear infinite; }
 .ld-brands-set { display: flex; align-items: center; }
 .ld-brands-set span { display: flex; align-items: center; gap: 18px; padding-right: 18px; white-space: nowrap; }
 .ld-brands-set b { font: 600 13px 'Manrope', sans-serif; letter-spacing: .14em; color: #4b2e1a; }
@@ -543,8 +546,8 @@
 ------------------------------------------------------------ */
 .ld-details {
   position: relative;
-  display: flex; flex-direction: column; align-items: center; gap: 58px;
-  padding: 44px 0 40px;
+  display: flex; flex-direction: column; align-items: center; gap: 34px;
+  padding: 30px 0 40px;
   background:
     radial-gradient(70% 35% at 100% 8%, rgba(253, 226, 138, .9), rgba(253, 226, 138, 0) 70%),
     radial-gradient(60% 30% at 0% 50%, rgba(252, 230, 160, .75), rgba(252, 230, 160, 0) 70%),
@@ -561,6 +564,9 @@
 }
 .ld-details-title { margin: 8px 0 0; font: 500 34px/1 'Cormorant Garamond', serif; color: #4b2e1a; }
 .ld-details-title em { font-style: italic; }
+/* "see you there" + "roll out with us": Plus Jakarta Sans + the script font */
+.ld-title-mix { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 400; font-size: 30px; line-height: 1.15; letter-spacing: -.015em; word-spacing: .04em; }
+.ld-title-mix em { font-family: 'Segoe Script', 'Segoe Script Web', 'Courgette', cursive; font-style: normal; font-weight: 400; letter-spacing: .01em; }
 
 .ld-bib { position: relative; width: 314px; height: 186px; transform: rotate(var(--rot)); }
 .ld-bib-sway { position: absolute; inset: 0; transform-origin: 50% 0; opacity: 0; }
@@ -613,13 +619,27 @@
    RSVP: the yoga mat
 ------------------------------------------------------------ */
 .ld-rsvp {
-  position: relative; display: flex; flex-direction: column; align-items: center;
-  padding: 24px 0 64px;
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  box-sizing: border-box; min-height: 100vh; min-height: 100svh; /* the RSVP gets a whole screen to itself */
+  padding: 56px 0 72px;
   background:
     radial-gradient(70% 30% at 100% 70%, rgba(253, 226, 138, .5), transparent 70%),
     linear-gradient(180deg, #fffdf8 0%, #fdf6e3 55%, #fbecc4 100%);
 }
-.ld-rsvp-head { text-align: center; margin-bottom: 26px; }
+.ld-rsvp-head { position: relative; text-align: center; margin-bottom: 26px; }
+.ld-rsvp .ld-mat { z-index: 1; }
+
+/* line-drawn trinkets around the RSVP */
+.ld-trinkets { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.ld-trinket { position: absolute; overflow: visible; }
+.ld-trinket-paddle { left: 12px; top: 26px; width: 130px; height: 130px; }
+.ld-trinket-drink { right: 18px; bottom: 50px; width: 80px; height: 110px; }
+.ld-sparkle { position: absolute; overflow: visible; transform: translate(-50%, -50%); }
+.ld-tl { fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.ld-tl-gold { stroke: #c49a4a; filter: drop-shadow(0 0 3px rgba(253, 214, 140, .9)); }
+.ld-tl-org { stroke: #ee8b5a; filter: drop-shadow(0 0 3px rgba(255, 255, 255, .9)); }
+.ld-tl-gold.ld-tf { fill: rgba(253, 226, 138, .25); }
+.ld-tl-org.ld-tf { fill: rgba(238, 139, 90, .12); }
 .ld-mat { position: relative; width: min(340px, 88vw); cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
 .ld-mat.is-open { cursor: default; }
 .ld-mat-svg { display: block; width: 100%; overflow: visible; }
@@ -647,7 +667,8 @@
 .ld-mat-copy em { font-style: italic; }
 .ld-mat-btn {
   margin-top: 18px; padding: 12px 38px 12px calc(38px + .2em); border-radius: 999px;
-  background: #fffdf6; font: 400 22px/1 'Bebas Neue', sans-serif; letter-spacing: .2em; text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #fffdf6; font: 700 17px/1 'Plus Jakarta Sans', sans-serif; letter-spacing: .24em; text-decoration: none;
   box-shadow: 0 6px 14px rgba(40, 30, 60, .25); pointer-events: auto;
 }
 .ld-mat:not(.is-open) .ld-mat-btn { pointer-events: none; }
@@ -689,7 +710,7 @@
 .ld-switch button {
   flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
   border: 0; border-radius: 999px; background: none; cursor: pointer;
-  font: 400 13px/1 'Bebas Neue', sans-serif; letter-spacing: .1em; color: var(--d); white-space: nowrap;
+  font: 700 10.5px/1 'Plus Jakarta Sans', sans-serif; letter-spacing: .08em; color: var(--d); white-space: nowrap;
 }
 .ld-switch button i { width: 6px; height: 6px; border-radius: 50%; background: var(--c); }
 .ld-switch button.on { background: var(--c); color: #fffaf0; }
@@ -720,31 +741,32 @@
 .ld-res-row { display: flex; gap: 8px; }
 .ld-rb {
   flex: 1; white-space: nowrap; padding: 12px 0; border: 0; border-radius: 999px; cursor: pointer;
-  font: 400 14px/1 'Bebas Neue', sans-serif; letter-spacing: .14em;
+  display: flex; align-items: center; justify-content: center;
+  font: 700 11px/1 'Plus Jakarta Sans', sans-serif; letter-spacing: .14em; text-transform: uppercase;
 }
 .ld-rb-pin { background: #4b2e1a; color: #fffaf0; }
 .ld-rb-pin:disabled { background: #7fae94; cursor: default; }
 .ld-rb-share { background: rgba(255, 255, 255, .85); color: #4b2e1a; box-shadow: inset 0 0 0 1px rgba(75, 46, 26, .25); }
-.ld-rb-next { color: #fffaf0; font-size: 15px; letter-spacing: .16em; box-shadow: 0 6px 14px rgba(40, 30, 60, .18); }
+.ld-rb-next { color: #fffaf0; font-size: 11.5px; letter-spacing: .14em; padding: 14px 0; box-shadow: 0 6px 14px rgba(40, 30, 60, .18); }
 
 /* pickle toss */
 .ld-toss-board { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
 .ld-toss-ball { position: absolute; left: 184px; top: 559px; width: 22px; height: 22px; line-height: 0; pointer-events: none; }
 .ld-toss-pad { position: absolute; left: 120px; top: 520px; width: 150px; height: 130px; touch-action: none; cursor: grab; }
-.ld-toss-shots { position: absolute; left: 0; right: 0; top: 664px; display: flex; justify-content: center; align-items: center; gap: 8px; }
+.ld-toss-shots { position: absolute; left: 0; right: 0; top: 454px; display: flex; justify-content: center; align-items: center; gap: 8px; }
 .ld-toss-shots span { font: 600 8px 'Manrope', sans-serif; letter-spacing: .24em; color: #7a6346; }
 .ld-toss-shots i { line-height: 0; transition: opacity .3s; }
 
 /* smoothie bar */
 .ld-blender { position: absolute; left: 135px; top: 196px; width: 120px; height: 150px; }
 .ld-glass { position: absolute; left: 150px; top: 194px; }
-.ld-picks { position: absolute; left: 0; right: 0; top: 354px; display: flex; justify-content: center; gap: 8px; }
+.ld-picks { position: absolute; left: 0; right: 0; top: 348px; display: flex; justify-content: center; gap: 8px; }
 .ld-picks span {
   width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
   background: rgba(255, 255, 255, .45); border: 1.4px dashed #c96a3e;
 }
 .ld-picks span.on { background: #fffaf0; border-style: solid; }
-.ld-baskets { position: absolute; left: 30px; right: 30px; top: 394px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 22px; }
+.ld-baskets { position: absolute; left: 30px; right: 30px; top: 404px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 22px; }
 .ld-basket { padding: 0; border: 0; background: none; cursor: pointer; transition: transform .2s, opacity .3s; }
 .ld-basket:active { transform: scale(.94); }
 .ld-basket:disabled { opacity: .35; cursor: default; }
@@ -759,7 +781,7 @@
 .ld-fruit-card .ld-rb { flex: none; padding: 12px 26px; }
 .ld-fruit-back, .ld-again {
   border: 0; background: none; cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
-  font: 600 9px 'Manrope', sans-serif; letter-spacing: .24em; text-transform: uppercase; color: #7a6346;
+  font: 600 9px 'Plus Jakarta Sans', sans-serif; letter-spacing: .22em; text-transform: uppercase; color: #7a6346;
 }
 .ld-again { position: absolute; left: 0; right: 0; }
 
@@ -768,10 +790,14 @@
 .ld-tarot-fan { position: absolute; left: 159px; top: 330px; width: 72px; height: 115px; z-index: 1; }
 .ld-tarot-back {
   position: absolute; inset: 0; padding: 0; border: 0; background: none; cursor: pointer;
-  transform: rotate(var(--a)); transform-origin: 50% 190%;
-  filter: drop-shadow(0 6px 8px rgba(60, 40, 90, .25)); transition: translate .2s;
+  transform: rotate(var(--a)) translateY(0); transform-origin: 50% 190%;
+  filter: drop-shadow(0 6px 8px rgba(60, 40, 90, .25)); transition: transform .25s ease, filter .25s ease;
 }
-.ld-tarot-back:hover { translate: 0 -8px; }
+/* the card under your cursor rises out of the fan */
+.ld-tarot-back:hover, .ld-tarot-back:focus-visible {
+  transform: rotate(var(--a)) translateY(-16px); z-index: 2; outline: none;
+  filter: drop-shadow(0 12px 14px rgba(60, 40, 90, .35));
+}
 .ld-tarot-back svg, .ld-basket svg, .ld-mini svg { pointer-events: none; }
 .ld-tarot-cloth { z-index: 2; }
 .ld-tarot-front {
@@ -854,7 +880,7 @@
   .ld-print-label { font-size: 10px; }
   .ld-print { scale: var(--tk); transform-origin: 50% 0; }
   .ld-ticket-copy { top: 9%; }
-  .ld-ticket-title { font-size: 44px; }
+  .ld-ticket-title { font-size: 40px; }
   .ld-scroll-cue { bottom: 112px; }
   .ld-scroll-cue span { font-size: 10.5px; }
   .ld-brands { height: 52px; }
@@ -863,20 +889,23 @@
   /* shared section headings */
   .ld-details-eyebrow { font-size: 11px; }
   .ld-details-title { margin-top: 12px; font-size: 48px; }
+  .ld-title-mix { font-size: 42px; }
 
   /* details: the three bibs hang side by side */
   .ld-details { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 70px 64px; padding: 96px max(48px, calc(50% - 370px)) 110px; } /* two bibs per row */
   .ld-details-head { flex-basis: 100%; margin-bottom: 0; }
 
   /* RSVP: a bigger mat */
-  .ld-rsvp { padding: 40px 0 110px; }
+  .ld-rsvp { padding: 60px 0 80px; }
+  .ld-trinket-paddle { left: 8%; top: 40px; width: 170px; height: 170px; }
+  .ld-trinket-drink { right: 9%; bottom: 60px; width: 104px; height: 143px; }
   .ld-rsvp-head { margin-bottom: 40px; }
   .ld-mat { width: min(1000px, 82vw); }
   .ld-mat-ring { width: 190px; height: 190px; margin: -100px 0 0 -95px; }
   .ld-mat-hint { margin-top: 26px; font-size: 11px; }
   .ld-mat-copy small { font-size: 11.5px; }
   .ld-mat-copy p { margin-top: 10px; font-size: 34px; }
-  .ld-mat-btn { margin-top: 20px; padding: 14px 54px 14px calc(54px + .2em); font-size: 26px; }
+  .ld-mat-btn { margin-top: 20px; padding: 14px 54px 14px calc(54px + .24em); font-size: 20px; }
 
   /* activation centres */
   .ld-ac { padding: 60px 0 110px; }
@@ -884,7 +913,7 @@
   .ld-street { max-width: 760px; gap: 40px; margin-top: 44px; }
   .ld-stall-block { margin-top: 44px; }
   .ld-switch { max-width: 420px; height: 46px; }
-  .ld-switch button { font-size: 15px; }
+  .ld-switch button { font-size: 12.5px; }
   .ld-last { max-width: 720px; margin-top: 26px; }
   .ld-last-btns { max-width: 380px; }
 
