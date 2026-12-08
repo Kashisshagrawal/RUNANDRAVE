@@ -189,7 +189,18 @@ const TICKET_PATH = (() => {
   return d + `L0 ${TH} Z`
 })()
 
-const BRANDS = ['THE CROFFLE GUYS', 'NAILINIT', "ABBY'S KOMBUCHA", 'BRAND 04', 'BRAND 05', 'BRAND 06'] // replace BRAND 04–06 as more brands come in
+// brand logos in public/assets/brands, all drawn in the same brown. h = height on a phone (balances wide vs tall logos)
+const BRANDS = [
+  { name: 'The Croffle Guys', src: '/assets/brands/croffle-guys.png', h: 40 },
+  { name: 'Boost Labs', src: '/assets/brands/boost-labs.png', h: 34 },
+  { name: 'Kinda', src: '/assets/brands/kinda.png', h: 32 },
+  { name: 'The Pilates Studio', src: '/assets/brands/pilates-studio.png', h: 38 },
+  { name: 'Tako', src: '/assets/brands/tako.png', h: 22 },
+  { name: 'Copo', src: '/assets/brands/copo.png', h: 36 },
+  { name: 'Beta', src: '/assets/brands/beta.png', h: 32 },
+  { name: 'Dayly', src: '/assets/brands/dayly.png', h: 25 },
+  { name: "D'Tour", src: '/assets/brands/dtour.png', h: 16 },
+]
 
 function Ticket() {
   return (
@@ -197,11 +208,12 @@ function Ticket() {
       <div className="ld-ticket-paper" style={{ clipPath: `path('${TICKET_PATH}')` }}>
         <i className="ld-ticket-grain" />
         <div className="ld-ticket-logo">
-          <span className="ld-tl-the">THE</span>
-          <span className="ld-tl-sunday">Sunday</span>
-          <span className="ld-tl-club">CLUB</span>
+          <img className="ld-tl-mark" src="/assets/sunday-club-logo.png" alt="The Sunday Club" draggable="false" />
           <i className="ld-tl-rule" />
-          <span className="ld-tl-admit">ADMIT ONE</span>
+          <div className="ld-tl-venue">
+            <img src="/assets/bar-bank-logo.png" alt="Bar Bank" draggable="false" />
+            <span>AT BAR BANK<br />ADMIT ONE</span>
+          </div>
         </div>
         <div className="ld-ticket-image">{/* your image goes here */}</div>
         <i className="ld-ticket-perf" />
@@ -286,7 +298,8 @@ function Bib({ b }) {
 }
 
 // ---------- RSVP · a yoga mat that unrolls on tap ----------
-const RSVP_URL = '#' // TODO: paste the RSVP link here
+const IG_TAGS = ['barbank', 'sortmyscene', 'thesundayclub.ai'] // Instagram handles shown on the mat (each links to its profile)
+const RSVP_URL = 'https://sortmyscene.com/event/the-sunday-club-dec-13-2026'
 const MAT = { c: '#8f7fcf', d: '#6a5bab', l: '#b2a6e4', w: 340, top: 30, bottom: 230 }
 const MAT_WIDE_MQ = '(min-width: 900px)' // laptop: a longer, thinner mat
 const isWide = () => typeof window !== 'undefined' && window.matchMedia(MAT_WIDE_MQ).matches
@@ -455,6 +468,14 @@ function YogaMat({ onUnroll }) {
           <p>to rsvp for the sunday club,<br /><em>click the button below</em></p>
           <a className="ld-mat-btn" href={RSVP_URL} target="_blank" rel="noreferrer" style={{ color: c }}
             onClick={(e) => e.stopPropagation()}>RSVP</a>
+          <div className="ld-mat-tags">
+            <span>don&apos;t forget to tag us</span>
+            <div>
+              {IG_TAGS.map((h) => (
+                <a key={h} href={`https://www.instagram.com/${h}/`} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>@{h}</a>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
       <p className="ld-mat-hint">tap to unroll</p>
@@ -1037,23 +1058,33 @@ function TicketScene({ name, onCue, onUnroll }) {
         </div>
 
         <div className="ld-ticket-copy">
+          <div className="ld-lockup">
+            <img src="/assets/sunday-club-logo-white.png" alt="The Sunday Club" draggable="false" />
+            <span aria-hidden="true">×</span>
+            <img className="ld-lockup-bb" src="/assets/bar-bank-logo-white.png" alt="Bar Bank" draggable="false" />
+          </div>
           <p className="ld-name">{name}, you found it</p>
           <h2 className="ld-ticket-title">your ticket to<br /><em>the sunday club</em></h2>
         </div>
 
-        <button type="button" className="ld-scroll-cue" onClick={onCue}>
-          <span>scroll for the details</span>
-          <svg width="14" height="22" viewBox="0 0 14 22"><path d="M7 1 V19 M1 13 L7 19 L13 13" /></svg>
-        </button>
-
-        <div className="ld-brands">
-          <div className="ld-brands-track">
-            {[0, 1].map((k) => (
-              <div key={k} className="ld-brands-set" aria-hidden={k === 1}>
-                {[...BRANDS, ...BRANDS, ...BRANDS].map((b, i) => <span key={i}><b>{b}</b><i>✦</i></span>)}
+        {/* right under the ticket: the brand logos sliding past, then the scroll cue */}
+        <div className="ld-below">
+          <div className="ld-brands">
+            <div className="ld-brands-strip">
+              <div className="ld-brands-track">
+                {[0, 1].map((k) => (
+                  <div key={k} className="ld-brands-set" aria-hidden={k === 1}>
+                    {BRANDS.map((b) => <span key={b.name} className="ld-brand"><img src={b.src} alt={k ? '' : b.name} style={{ '--h': `${b.h}px` }} draggable="false" /></span>)}
+                  </div>
+                ))}
               </div>
-            ))}
+            </div>
           </div>
+
+          <button type="button" className="ld-scroll-cue" onClick={onCue}>
+            <span>scroll for the details</span>
+            <svg width="14" height="22" viewBox="0 0 14 22"><path d="M7 1 V19 M1 13 L7 19 L13 13" /></svg>
+          </button>
         </div>
       </div>
 
@@ -1187,6 +1218,243 @@ function Figure() {
 // so nothing is saved. (Also clears the name older versions stored on this device.)
 try { localStorage.removeItem('sunday-club-name') } catch { /* private mode */ }
 
+// ---------- sound: background song, alarm chime, splash ----------
+// The song is a plain <audio> element: the slider sets its volume and the button mutes it.
+// The alarm chime and the splash are made with Web Audio, which browsers only allow after the
+// first tap, so that part switches on with the first touch / click / key press on the page.
+// (while developing, a hot reload would leave the old song playing with nothing controlling it — stop it first)
+if (typeof window !== 'undefined' && window.__scSound) { window.__scSound.stop(); window.__scSound = null }
+const allAlarms = () => (window.__scAlarms = window.__scAlarms || new Set())
+const silenceAlarms = () => allAlarms().forEach((a) => { a.pause(); a.currentTime = 0 })
+
+// alarm sounds, made in code. Each one schedules a single ring starting at time t0; `every` is how often it repeats (s).
+const ALARMS = {
+  // a wind-up alarm clock: the hammer rattles against ONE metal bell — a clangy, buzzing "BRRRRRING"
+  bell: {
+    every: 2.2,
+    ring(ctx, out, t0) {
+      const F = 1040 // the bell's pitch
+      const PARTIALS = [[1, 0.09, 0.5], [1.012, 0.07, 0.5], [2.32, 0.05, 0.3], [4.25, 0.025, 0.16], [6.63, 0.012, 0.08]] // metal bell overtones (not musical, so it clangs)
+      const N = 40, GAP = 0.04 // ~1.6s of hammering
+      const rattle = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.02), ctx.sampleRate)
+      const rd = rattle.getChannelData(0)
+      for (let i = 0; i < rd.length; i++) rd[i] = (Math.random() * 2 - 1) * Math.exp(-i / (rd.length / 4))
+      const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1800; bp.Q.value = 1.2; bp.connect(out)
+      for (let i = 0; i < N; i++) {
+        const t = t0 + i * GAP
+        const lvl = Math.min(1, (i + 2) / 6) * (i > N - 5 ? (N - i) / 5 : 1)
+        PARTIALS.forEach(([m, v, d]) => {
+          const o = ctx.createOscillator(), g = ctx.createGain()
+          o.frequency.value = F * m
+          g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v * lvl, t + 0.002); g.gain.exponentialRampToValueAtTime(0.0005, t + d)
+          o.connect(g).connect(out); o.start(t); o.stop(t + d + 0.02)
+        })
+        const n = ctx.createBufferSource(), ng = ctx.createGain()
+        n.buffer = rattle; ng.gain.value = 0.25 * lvl
+        n.connect(ng).connect(bp); n.start(t)
+      }
+    },
+  },
+  // a bedside digital alarm: beep-beep-beep-beep, pause, repeat (soft, rounded tone)
+  digital: {
+    every: 1.1,
+    ring(ctx, out, t0) {
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2600; lp.connect(out)
+      for (let i = 0; i < 4; i++) {
+        const t = t0 + i * 0.12
+        const o = ctx.createOscillator(), g = ctx.createGain()
+        o.type = 'square'; o.frequency.value = 1050
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.08, t + 0.006); g.gain.setValueAtTime(0.08, t + 0.07); g.gain.linearRampToValueAtTime(0, t + 0.08)
+        o.connect(g).connect(lp); o.start(t); o.stop(t + 0.09)
+      }
+    },
+  },
+  // a modern phone-style alarm: a quick, bright three-note "ding-ding-DING" that repeats
+  sunrise: {
+    every: 1.0,
+    ring(ctx, out, t0) {
+      ;[[784, 0], [988, 0.13], [1175, 0.26], [1175, 0.39]].forEach(([f, dt], i) => {
+        const t = t0 + dt
+        ;[[1, 0.14, 0.32], [2, 0.03, 0.12], [3, 0.012, 0.06]].forEach(([m, v, d]) => {
+          const o = ctx.createOscillator(), g = ctx.createGain()
+          o.type = 'triangle'; o.frequency.value = f * m
+          g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * (i === 3 ? 0.6 : 1), t + 0.005); g.gain.exponentialRampToValueAtTime(0.0005, t + d)
+          o.connect(g).connect(out); o.start(t); o.stop(t + d + 0.02)
+        })
+      })
+    },
+  },
+  // an old school-bell / fire-alarm style ringer: one low bell hammered fast and steady, "RRRRRRING"
+  schoolbell: {
+    every: 2.4,
+    ring(ctx, out, t0) {
+      const F = 620
+      const P = [[1, 0.12, 0.35], [1.007, 0.09, 0.35], [2.6, 0.04, 0.2], [4.9, 0.018, 0.1]]
+      const N = 34, GAP = 0.05
+      for (let i = 0; i < N; i++) {
+        const t = t0 + i * GAP, lvl = Math.min(1, (i + 2) / 5) * (i > N - 4 ? (N - i) / 4 : 1)
+        P.forEach(([m, v, d]) => {
+          const o = ctx.createOscillator(), g = ctx.createGain()
+          o.frequency.value = F * m
+          g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v * lvl, t + 0.002); g.gain.exponentialRampToValueAtTime(0.0005, t + d)
+          o.connect(g).connect(out); o.start(t); o.stop(t + d + 0.02)
+        })
+      }
+    },
+  },
+  // a cartoon buzzer alarm: "BZZT! BZZT! BZZT!"
+  buzzer: {
+    every: 1.3,
+    ring(ctx, out, t0) {
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1500; lp.connect(out)
+      for (let i = 0; i < 3; i++) {
+        const t = t0 + i * 0.26
+        const o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain()
+        o.type = 'sawtooth'; o.frequency.value = 220; o2.type = 'square'; o2.frequency.value = 223
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.09, t + 0.01); g.gain.setValueAtTime(0.09, t + 0.17); g.gain.linearRampToValueAtTime(0, t + 0.19)
+        o.connect(g); o2.connect(g); g.connect(lp); o.start(t); o2.start(t); o.stop(t + 0.2); o2.stop(t + 0.2)
+      }
+    },
+  },
+}
+const ALARM_FILE = '/audio/alarm.mp3' // your own alarm sound, used when ALARM_STYLE is 'file'
+const ALARM_STYLE = 'file' // 'file' = the sound file above, or a built-in one: 'bell' (wind-up clock), 'digital' (bedside beeps), 'sunrise' (phone-style ding-ding-ding), 'schoolbell' (low steady ringer), 'buzzer' (cartoon BZZT)
+
+const MUSIC_URL = '/audio/theme.mp3'
+const DUCK_ALARM = 0.35 // song level while the alarm rings (share of the slider volume)
+const DUCK_SPLASH = 0.45 // song level during the splash
+const sound = {
+  music: null, alarm: null, ctx: null, fx: null, alarmTimer: 0, duckTween: null, stopped: false, ringing: false,
+  volume: 0.7, muted: false, duck: 1,
+  // the song: start it as soon as the page opens; if the browser blocks that, start on the first tap
+  start() {
+    if (!this.music) {
+      this.music = new Audio(MUSIC_URL)
+      this.music.loop = true // keeps looping for as long as they're on the site
+      this.music.preload = 'auto'
+      this.music.setAttribute('playsinline', '')
+      if (ALARM_STYLE === 'file') {
+        this.alarm = new Audio(ALARM_FILE)
+        allAlarms().add(this.alarm)
+        this.alarm.loop = true // rings until they snooze
+        this.alarm.preload = 'auto'
+        this.alarm.setAttribute('playsinline', '')
+      }
+      this.applyLevel()
+      window.__scSound = this
+      let primed = false
+      const kick = () => {
+        this.unlockFx()
+        this.play()
+        // phones only let a sound play later if it was started once during a tap: start the alarm silently and stop it
+        if (this.alarm && !primed) {
+          primed = true
+          this.alarm.muted = true
+          this.alarm.play().then(() => { if (!this.ringing) { this.alarm.pause(); this.alarm.currentTime = 0 } this.alarm.muted = this.muted }).catch(() => { primed = false; this.alarm.muted = this.muted })
+        }
+        if (!this.music.paused && this.ctx?.state === 'running') ['pointerdown', 'touchend', 'keydown'].forEach((ev) => window.removeEventListener(ev, kick, true))
+      }
+      ;['pointerdown', 'touchend', 'keydown'].forEach((ev) => window.addEventListener(ev, kick, true))
+      // pause when they leave the tab / lock the phone, carry on when they come back
+      document.addEventListener('visibilitychange', () => { if (document.hidden) this.music.pause(); else this.play() })
+    }
+    this.play()
+  },
+  play() { if (this.music && this.music.paused && !document.hidden) this.music.play().catch(() => {}) },
+  // the song's real volume = slider × duck (lowered under the alarm / splash), or silent when muted
+  applyLevel() {
+    if (!this.music) return
+    this.music.muted = this.muted
+    this.music.volume = Math.max(0, Math.min(1, this.volume * this.duck))
+    if (this.alarm) { this.alarm.muted = this.muted; this.alarm.volume = this.volume }
+    if (this.fx) this.fx.gain.value = this.muted ? 0 : this.volume
+  },
+  setVolume(v) { this.volume = v; this.applyLevel() },
+  setMuted(m) { this.muted = m; this.applyLevel() },
+  duckTo(level, secs) {
+    this.duckTween?.kill()
+    this.duckTween = gsap.to(this, { duck: level, duration: secs, ease: 'sine.inOut', onUpdate: () => this.applyLevel() })
+  },
+  // Web Audio for the effects, created on the first tap
+  unlockFx() {
+    if (!this.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext
+      if (!AC) return
+      this.ctx = new AC()
+      this.fx = this.ctx.createGain()
+      this.fx.connect(this.ctx.destination)
+      this.applyLevel()
+    }
+    if (this.ctx.state !== 'running') this.ctx.resume().catch(() => {})
+  },
+  // the alarm (style picked with ALARM_STYLE above); the song dips underneath
+  alarmOn() {
+    if (this.stopped || this.ringing) return
+    this.unlockFx()
+    if (!this.ctx && !this.alarm) return
+    this.ringing = true
+    this.duckTo(DUCK_ALARM, 0.4)
+    if (this.alarm) {
+      silenceAlarms()
+      this.alarm.currentTime = 0
+      this.alarm.play().then(() => { if (!this.ringing) silenceAlarms() }).catch(() => {}) // if snooze beat the play, stay quiet
+      return
+    }
+    const A = ALARMS[ALARM_STYLE] || ALARMS.bell
+    const ring = () => A.ring(this.ctx, this.fx, this.ctx.currentTime + 0.02)
+    ring()
+    this.alarmTimer = setInterval(ring, A.every * 1000)
+  },
+  alarmOff() {
+    this.ringing = false
+    silenceAlarms() // stop the alarm file straight away (every copy of it)
+    clearInterval(this.alarmTimer)
+    this.alarmTimer = 0
+    this.duckTo(1, 1.2)
+  },
+  // the splash: a whoosh of water, a low plunge, then a few droplets; the song dips for a moment
+  splash() {
+    this.unlockFx()
+    if (!this.ctx) return
+    this.duckTo(DUCK_SPLASH, 0.15)
+    gsap.delayedCall(1.3, () => this.duckTo(1, 1.2))
+    const ctx = this.ctx, t = ctx.currentTime + 0.01
+    const len = Math.floor(ctx.sampleRate * 1.2)
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate)
+    const d = buf.getChannelData(0)
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1
+    const noise = ctx.createBufferSource(); noise.buffer = buf
+    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.7
+    bp.frequency.setValueAtTime(2600, t); bp.frequency.exponentialRampToValueAtTime(380, t + 0.9)
+    const ng = ctx.createGain()
+    ng.gain.setValueAtTime(0, t); ng.gain.linearRampToValueAtTime(0.8, t + 0.015); ng.gain.exponentialRampToValueAtTime(0.001, t + 1.1)
+    noise.connect(bp).connect(ng).connect(this.fx)
+    noise.start(t); noise.stop(t + 1.2)
+    const thump = ctx.createOscillator(), tg = ctx.createGain()
+    thump.frequency.setValueAtTime(140, t); thump.frequency.exponentialRampToValueAtTime(45, t + 0.25)
+    tg.gain.setValueAtTime(0.5, t); tg.gain.exponentialRampToValueAtTime(0.001, t + 0.3)
+    thump.connect(tg).connect(this.fx); thump.start(t); thump.stop(t + 0.32)
+    for (let i = 0; i < 7; i++) {
+      const dt = t + 0.18 + Math.random() * 0.75, f = 700 + Math.random() * 900
+      const o = ctx.createOscillator(), g = ctx.createGain()
+      o.type = 'sine'
+      o.frequency.setValueAtTime(f, dt); o.frequency.exponentialRampToValueAtTime(f * 1.9, dt + 0.06)
+      g.gain.setValueAtTime(0, dt); g.gain.linearRampToValueAtTime(0.08, dt + 0.005); g.gain.exponentialRampToValueAtTime(0.001, dt + 0.09)
+      o.connect(g).connect(this.fx); o.start(dt); o.stop(dt + 0.1)
+    }
+  },
+  stop() {
+    this.stopped = true
+    this.ringing = false
+    silenceAlarms()
+    clearInterval(this.alarmTimer)
+    this.duckTween?.kill()
+    this.music?.pause()
+    this.alarm?.pause()
+    this.ctx?.close().catch(() => {})
+  },
+}
+
 export default function Loader({ onDone }) {
   const root = useRef(null)
   const introTl = useRef(null)
@@ -1265,6 +1533,7 @@ export default function Loader({ onDone }) {
       }
 
       function startRinging() {
+        sound.alarmOn()
         ringTl.current = gsap.timeline()
           .fromTo('.ld-clock-body', { rotation: -5 }, { rotation: 5, duration: 0.16, yoyo: true, repeat: -1, ease: 'sine.inOut' }, 0)
           .fromTo('.ld-arcs', { opacity: 0.25 }, { opacity: 1, duration: 0.32, yoyo: true, repeat: -1, ease: 'sine.inOut' }, 0)
@@ -1327,6 +1596,7 @@ export default function Loader({ onDone }) {
 
     ringTl.current?.kill()
     ringTl.current = null // so the drag code can't wake the killed ringing back up
+    sound.alarmOff()
     const q = gsap.utils.selector(root)
     gsap.to(q('.ld-clock-body'), { rotation: 0, duration: 0.9, ease: 'elastic.out(1, 0.35)' })
     gsap.to(q('.ld-arcs-wrap'), { opacity: 0, duration: 0.2 })
@@ -1339,6 +1609,7 @@ export default function Loader({ onDone }) {
 
   // ---- 4 · clock → ice tub ----
   function toTub() {
+    sound.alarmOff() // make sure the alarm is off once we leave the clock
     const q = gsap.utils.selector(root)
     const face = q('.ld-clock-face')[0].getBoundingClientRect()
     const tub = q('.ld-tub-svg')[0].getBoundingClientRect()
@@ -1457,6 +1728,7 @@ export default function Loader({ onDone }) {
 
   function splash() {
     navigator.vibrate?.([30, 40, 60])
+    sound.splash()
     const q = gsap.utils.selector(root)
     const rnd = gsap.utils.random
     const R = root.current.getBoundingClientRect()
@@ -1532,7 +1804,7 @@ export default function Loader({ onDone }) {
             gsap.fromTo(sway, { x: -1.5 }, { x: 1.5, duration: d * 0.8, ease: 'sine.inOut', yoyo: true, repeat: -1 })
           })
       })
-      }, { root: scene, threshold: 0.08 }) // a bib drops in as soon as a sliver of it shows, so the next one peeks in
+    }, { root: scene, threshold: 0.08 }) // a bib drops in as soon as a sliver of it shows, so the next one peeks in
 
     root.current.querySelectorAll('.ld-bib').forEach((el) => bibObserver.current.observe(el))
     onDoneRef.current?.()
@@ -1570,6 +1842,7 @@ export default function Loader({ onDone }) {
       .to(state, { p: 1, duration: 1.5, ease: 'power2.out', onUpdate: draw }, 0.35)
       .fromTo(q('.ld-mat-copy small, .ld-mat-copy p'), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.1 }, 1.45)
       .fromTo(q('.ld-mat-btn'), { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(2.5)' }, 1.8)
+      .fromTo(q('.ld-mat-tags'), { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.6 }, 2.1)
   }
 
   const scrollToDetails = () => {
@@ -1579,18 +1852,63 @@ export default function Loader({ onDone }) {
   }
 
   // ---- 7 · the blue blooms into the gradient while the ticket prints ----
-  function showTicket() {
+  // Lays out the ticket screen for the current window size: heading, ticket, logo strip and scroll cue
+  // share the screen height with even, balanced spacing. Re-run whenever the window is resized.
+  function layoutTicket() {
     const q = gsap.utils.selector(root)
     const H = root.current.getBoundingClientRect().height
     const slotTop = Math.round(H * 0.14)
+    const print = q('.ld-print')[0]
+    print.style.scale = '' // start from the CSS size
+    let tScale = parseFloat(getComputedStyle(print).scale) || 1 // the ticket is drawn bigger on laptops
+    const copy = q('.ld-ticket-copy')[0]
+    const below = q('.ld-below')[0]
+    const copyH = copy.offsetHeight
+    const brandsH = q('.ld-brands')[0].offsetHeight
+    const cueH = q('.ld-scroll-cue')[0].offsetHeight
+    // the top and bottom edges get a small fixed margin; the rest of the height goes between the pieces
+    const EDGE = Math.round(Math.max(18, H * 0.05)) // space above the heading
+    const EDGE_B = Math.max(EDGE, 62) // space below the scroll cue: keeps it clear of the sound control in the corner
+    const IN = [1.25, 1.25, 0.8] // heading→ticket, ticket→logos, logos→cue (shares of the spare height)
+    tScale = Math.max(1, Math.min(tScale, (H - copyH - brandsH - cueH - EDGE - EDGE_B - 40 * 3) / TH)) // laptops: shrink the ticket if short, keeping ~40px gaps
+    print.style.scale = String(tScale)
+    const spare = H - EDGE - EDGE_B - (copyH + TH * tScale + brandsH + cueH)
+    const unit = Math.min(Math.max(spare, 0) / IN.reduce((a, b) => a + b, 0), 110) // very tall screens: stop the gaps growing past ~110px
+    const g = [0, ...IN.map((w) => Math.max(18, unit * w))]
+    const used = copyH + TH * tScale + brandsH + cueH + g[1] + g[2] + g[3]
+    const top = Math.max(10, Math.round((H - EDGE_B + EDGE - used) / 2)) // centred in the space above the sound control
+    copy.style.top = `${top}px`
+    const restTop = Math.round(top + copyH + g[1])
+    below.style.gap = `${Math.round(g[3])}px`
+    gsap.set(below, { top: Math.round(restTop + TH * tScale + g[2]) })
+    gsap.set(print, { top: slotTop + 5 })
+    return { slotTop, tScale, restTop, landedY: (restTop - slotTop - 5) / tScale }
+  }
+
+  // once the ticket has landed, keep everything in place if the window changes size
+  const ticketLanded = useRef(false)
+  useEffect(() => {
+    let raf = 0
+    const onResize = () => {
+      if (!ticketLanded.current) return
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        const { landedY } = layoutTicket()
+        gsap.set(root.current.querySelector('.ld-ticket'), { y: landedY })
+      })
+    }
+    window.addEventListener('resize', onResize)
+    return () => { window.removeEventListener('resize', onResize); cancelAnimationFrame(raf) }
+  }, [])
+
+  function showTicket() {
+    const q = gsap.utils.selector(root)
     const ticket = q('.ld-ticket')[0]
-    const tScale = parseFloat(getComputedStyle(q('.ld-print')[0]).scale) || 1 // the ticket is drawn bigger on laptops
-    const restTop = tScale > 1 ? Math.round((H - TH * tScale) / 2) : Math.round(H * 0.39) // laptops: dead centre
+    const { slotTop, tScale, landedY } = layoutTicket()
 
     gsap.set(q('.ld-ticket-scene'), { visibility: 'visible' })
     gsap.set(q('.ld-slot'), { top: slotTop })
     gsap.set(q('.ld-print-label'), { top: slotTop - 24 })
-    gsap.set(q('.ld-print'), { top: slotTop + 5 })
     gsap.set(ticket, { y: -TH - 4 })
 
     const tl = gsap.timeline()
@@ -1607,13 +1925,23 @@ export default function Loader({ onDone }) {
 
     // hang for a beat, tear free, drop into place
     tl.add(() => gsap.set(q('.ld-print'), { clipPath: 'none' }), printed + 0.35)
-      .to(ticket, { y: (restTop - slotTop - 5) / tScale, rotation: -2, duration: 0.75, ease: 'back.out(1.3)' }, printed + 0.35)
+      .to(ticket, { y: landedY, rotation: -2, duration: 0.75, ease: 'back.out(1.3)', onComplete: () => { ticketLanded.current = true } }, printed + 0.35)
       .to(q('.ld-slot, .ld-print-label'), { opacity: 0, duration: 0.5 }, printed + 0.45)
       .fromTo(q('.ld-ticket-copy'), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, printed + 0.8)
-      .fromTo(q('.ld-scroll-cue'), { opacity: 0 }, { opacity: 1, duration: 0.8 }, printed + 1.1)
-      .fromTo(q('.ld-brands'), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, printed + 1.2)
+      .fromTo(q('.ld-brands'), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, printed + 0.95)
+      .fromTo(q('.ld-scroll-cue'), { opacity: 0 }, { opacity: 1, duration: 0.8 }, printed + 1.25)
       .add(enableDetails, printed + 1.1) // scrolling unlocks as soon as the ticket has landed
   }
+
+  const [muted, setMuted] = useState(false)
+  const [volume, setVolume] = useState(sound.volume)
+  const toggleMute = () => { const m = !muted; setMuted(m); sound.setMuted(m) }
+  const changeVolume = (e) => {
+    const v = Number(e.target.value)
+    setVolume(v); sound.setVolume(v)
+    if (muted && v > 0) { setMuted(false); sound.setMuted(false) }
+  }
+  useEffect(() => { sound.start(); sound.setVolume(volume); sound.setMuted(muted) }, [sound]) // the song starts with the page (and restarts cleanly after a hot reload while developing)
 
   const submitName = (e) => {
     e.preventDefault()
@@ -1621,11 +1949,22 @@ export default function Loader({ onDone }) {
     if (!n) return root.current.querySelector('.ld-ask-input')?.focus()
     setName(n)
     root.current.querySelector('.ld-ask-input')?.blur()
+    sound.unlockFx(); sound.play() // in case the song was still waiting for a first tap
     introTl.current?.play()
   }
 
   return (
     <div className="ld" ref={root}>
+      {/* sound, top-right: a volume slider and the round mute button */}
+      <div className="ld-sound">
+        <div className="ld-vol-wrap">
+          <input className="ld-vol" type="range" min="0" max="1" step="0.01" value={muted ? 0 : volume}
+            onInput={changeVolume} onChange={changeVolume} aria-label="Volume" style={{ '--v': `${(muted ? 0 : volume) * 100}%` }} />
+        </div>
+        <button type="button" className="ld-mute" onClick={toggleMute} aria-label={muted ? 'Turn sound on' : 'Turn sound off'}>
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />{muted || volume === 0 ? <path d="M16 9.5l5 5M21 9.5l-5 5" /> : <path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" />}</svg>
+        </button>
+      </div>
       <div className="ld-haze" />
       <div className="ld-rays" />
       <div className="ld-sun-clip"><div className="ld-sun" /></div>
